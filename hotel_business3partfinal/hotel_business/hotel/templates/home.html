@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body>
+
+    <nav class="uk-navbar-container uk-navbar-primary" uk-navbar>
+        <div class="uk-navbar-left">
+            <a class="uk-navbar-item uk-logo" href="#">Гостиница Sam</a>
+        </div>
+        <div class="uk-navbar-right uk-flex uk-flex-middle">
+            <a href="{% url 'logout' %}" class="uk-button uk-button-default uk-button-small">Выйти</a>
+        </div>
+    </nav>
+
+    <div class="uk-section uk-section-default uk-padding-remove-top">
+        <div class="uk-container uk-margin-top">
+            <h1 class="uk-heading-line uk-text-center"><span>Главная страница</span></h1>
+
+            <div class="uk-card uk-card-default uk-card-body uk-width-1-2@m uk-align-center uk-text-center">
+                <p class="uk-text-lead">Вы успешно авторизовались в системе.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="uk-section uk-section-xsmall uk-section-muted uk-text-center">
+        <p>© 2025 Гостиница. Все права защищены.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit-icons.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Номера</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body>
+    <nav class="uk-navbar-container uk-navbar-primary" uk-navbar>
+        <div class="uk-navbar-left">
+            <a class="uk-navbar-item uk-logo" href="{% url 'home' %}">Гостиница Sam</a>
+            <ul class="uk-navbar-nav">
+                <li><a href="{% url 'manager_clients' %}">Клиенты</a></li>
+                <li><a href="{% url 'manager_services' %}">Услуги</a></li>
+                <li class="uk-active"><a href="{% url 'manager_rooms' %}">Номера</a></li>
+                <li><a href="{% url 'set_service' %}">Запись на услугу</a></li>
+            </ul>
+        </div>
+        <div class="uk-navbar-right uk-flex uk-flex-middle">
+            <span class="uk-margin-small-right uk-text-bold uk-text-default">Менеджер: {{ user.username }}</span>
+            <a href="{% url 'logout' %}" class="uk-button uk-button-default uk-button-small">Выйти</a>
+        </div>
+    </nav>
+
+    <div class="uk-container uk-margin-top">
+        <h1 class="uk-heading-line uk-text-center"><span>Номера</span></h1>
+
+        <!-- Фильтры -->
+        <div class="uk-margin-bottom">
+            <form method="get" class="uk-grid-small" uk-grid>
+                <div class="uk-width-auto">
+                    <select class="uk-select" name="bed_count">
+                        <option value="">Все кровати</option>
+                        <option value="1" {% if current_bed_count == "1" %}selected{% endif %}>1 кровать</option>
+                        <option value="2" {% if current_bed_count == "2" %}selected{% endif %}>2 кровати</option>
+                    </select>
+                </div>
+                <div class="uk-width-auto">
+                    <select class="uk-select" name="category">
+                        <option value="">Все категории</option>
+                        {% for category in categories %}
+                            <option value="{{ category.id }}" {% if current_category == category.id|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="uk-width-auto">
+                    <button class="uk-button uk-button-primary" type="submit">Применить фильтры</button>
+                </div>
+                <div class="uk-width-auto">
+                    <a href="{% url 'manager_rooms' %}" class="uk-button uk-button-default">Сбросить все</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="uk-grid-match uk-child-width-1-3@m uk-child-width-1-2@s" uk-grid>
+            {% for room in rooms %}
+            <div>
+                <div class="uk-card uk-card-default uk-card-hover">
+                    <div class="uk-card-header">
+                        <h3 class="uk-card-title">Комната №{{ room.id }}</h3>
+                    </div>
+                    <div class="uk-card-body">
+                        <p><strong>Этаж:</strong> {{ room.floor }}</p>
+                        <p><strong>Комнат:</strong> {{ room.room_count }}</p>
+                        <p><strong>Кроватей:</strong> {{ room.bed_count }}</p>
+                        <p><strong>Категория:</strong> {{ room.category.name }}</p>
+                        <p><strong>Цена:</strong> {{ room.category.price }} руб.</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit-icons.min.js"></script>
+</body>
+</html>

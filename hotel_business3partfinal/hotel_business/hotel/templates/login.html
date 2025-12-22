@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body>
+
+    <nav class="uk-navbar-container uk-navbar-primary" uk-navbar>
+        <div class="uk-navbar-left">
+            <a class="uk-navbar-item uk-logo" href="#">Гостиница Sam</a>
+        </div>
+    </nav>
+
+    <div class="uk-section uk-section-muted uk-flex uk-flex-middle uk-flex-center" uk-height-viewport="expand: true">
+
+        <div class="uk-card uk-card-default uk-card-hover uk-card-body uk-width-medium">
+            <h2 class="uk-card-title uk-text-center">Авторизация</h2>
+
+            {% if error %}
+            <div class="uk-alert-danger" uk-alert>
+                <p>{{ error }}</p>
+            </div>
+            {% endif %}
+
+            <form method="post" class="uk-form-stacked uk-margin">
+                {% csrf_token %}
+                <div class="uk-margin">
+                    <label class="uk-form-label" for="username">Логин</label>
+                    <div class="uk-form-controls">
+                        <div class="uk-inline uk-width-1-1">
+                            <span class="uk-form-icon" uk-icon="user"></span>
+                            <input class="uk-input" id="username" name="username" type="text" placeholder="Введите логин" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="uk-margin">
+                    <label class="uk-form-label" for="password">Пароль</label>
+                    <div class="uk-form-controls">
+                        <div class="uk-inline uk-width-1-1">
+                            <span class="uk-form-icon" uk-icon="lock"></span>
+                            <input class="uk-input" id="password" name="password" type="password" placeholder="Введите пароль" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="uk-margin">
+                    <button class="uk-button uk-button-primary uk-width-1-1" type="submit">Войти</button>
+                </div>
+            </form>
+
+            <div class="uk-text-center uk-margin-small-top">
+                <a href="{% url 'guest_services' %}" class="uk-link-reset">
+                    <span uk-icon="arrow-right"></span> Продолжить как гость
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit-icons.min.js"></script>
+</body>
+</html>

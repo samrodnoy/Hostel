@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на услугу</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body>
+    <nav class="uk-navbar-container uk-navbar-primary" uk-navbar>
+        <div class="uk-navbar-left">
+            <a class="uk-navbar-item uk-logo" href="{% url 'home' %}">Гостиница Sam</a>
+            <ul class="uk-navbar-nav">
+                <li><a href="{% url 'manager_clients' %}">Клиенты</a></li>
+                <li><a href="{% url 'manager_services' %}">Услуги</a></li>
+                <li><a href="{% url 'manager_rooms' %}">Номера</a></li>
+                <li class="uk-active"><a href="{% url 'set_service' %}">Запись на услугу</a></li>
+            </ul>
+        </div>
+        <div class="uk-navbar-right uk-flex uk-flex-middle">
+            <span class="uk-margin-small-right uk-text-bold uk-text-default">Менеджер: {{ user.username }}</span>
+            <a href="{% url 'logout' %}" class="uk-button uk-button-default uk-button-small">Выйти</a>
+        </div>
+    </nav>
+
+    <div class="uk-container uk-margin-top">
+        <h1 class="uk-heading-line uk-text-center"><span>Запись клиента на услугу</span></h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="uk-alert-{{ message.tags }}" uk-alert>
+                    <a class="uk-alert-close" uk-close></a>
+                    <p>{{ message }}</p>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="uk-card uk-card-default uk-card-body uk-width-1-2@m uk-align-center">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="uk-margin">
+                    <label class="uk-form-label" for="booking">Бронь</label>
+                    <select class="uk-select" id="booking" name="booking" required>
+                        {% for booking in bookings %}
+                            <option value="{{ booking.id }}">{{ booking.client.fio }} - Комната {{ booking.room.id }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="uk-margin">
+                    <label class="uk-form-label" for="service">Услуга</label>
+                    <select class="uk-select" id="service" name="service" required>
+                        {% for service in services %}
+                            <option value="{{ service.id }}">{{ service.name }} - {{ service.price }} руб.</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="uk-margin">
+                    <label class="uk-form-label" for="count">Количество</label>
+                    <input class="uk-input" type="number" id="count" name="count" value="1" min="1" required>
+                </div>
+
+                <div class="uk-margin">
+                    <button class="uk-button uk-button-primary" type="submit">Записать на услугу</button>
+                    <a href="{% url 'manager_services' %}" class="uk-button uk-button-default">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit-icons.min.js"></script>
+</body>
+</html>
